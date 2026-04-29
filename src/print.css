@@ -1,0 +1,155 @@
+@media print {
+  /* ── Page setup ─────────────────────────────────────────── */
+  @page {
+    size: A4 portrait;
+    margin: 15mm 12mm;
+  }
+
+  /* ── Force white page background — no dark bleed-through ─ */
+  html,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: unset !important;
+  }
+
+  /* ── Override ALL dark CSS variables with light equivalents ─ */
+  :root,
+  :root * {
+    --bg-base:       #ffffff !important;
+    --bg-panel:      #ffffff !important;
+    --bg-surface:    #f8fafc !important;
+    --bg-muted:      #f1f5f9 !important;
+    --text-primary:  #0f172a !important;
+    --text-secondary:#334155 !important;
+    --text-tertiary: #64748b !important;
+    --border:        #e2e8f0 !important;
+    --border-light:  #f1f5f9 !important;
+    --accent:        #3b82f6 !important;
+  }
+
+  /* ── Hide everything in body except the portal modal ────── */
+  body > *:not([role="dialog"]):not([aria-hidden="true"]) {
+    display: none !important;
+  }
+  body > [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* ── Modal: collapse to content height, no dark fill ─────── */
+  body > [role="dialog"] {
+    position: static !important;
+    inset: unset !important;
+    width: 100% !important;
+    /* KEY FIX: let height shrink to content — no leftover dark space */
+    height: auto !important;
+    min-height: unset !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    /* KEY FIX: visible overflow so content flows, not fixed-height scroll */
+    overflow: visible !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: auto !important;
+    /* Use block instead of flex to avoid flex stretch forcing height */
+    display: block !important;
+  }
+
+  /* Scrollable content → expand to fit, no fixed height */
+  #report-content {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    flex: none !important;
+    /* Remove padding-bottom that could create phantom space */
+    padding-bottom: 0 !important;
+  }
+
+  /* ── Force white backgrounds on all nested elements ──────── */
+  body > [role="dialog"],
+  body > [role="dialog"] * {
+    background-color: transparent !important;
+  }
+  /* Re-apply white only on the root dialog itself */
+  body > [role="dialog"] {
+    background-color: #ffffff !important;
+  }
+
+  /* Modal header */
+  body > [role="dialog"] > div:first-child {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  /* Section cards */
+  body > [role="dialog"] section > div {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  /* Progress bar tracks */
+  body > [role="dialog"] [role="progressbar"] {
+    background-color: #e2e8f0 !important;
+  }
+
+  /* ── Text: force dark on white ───────────────────────────── */
+  body > [role="dialog"] h1,
+  body > [role="dialog"] h2,
+  body > [role="dialog"] h3 {
+    color: #0f172a !important;
+  }
+  body > [role="dialog"] p,
+  body > [role="dialog"] span:not([style*="color"]),
+  body > [role="dialog"] div {
+    color: #334155 !important;
+  }
+
+  /* ── SVG charts: fix dark fills / var references ─────────── */
+  body > [role="dialog"] svg rect[fill^="var"] {
+    fill: #f8fafc !important;
+  }
+  body > [role="dialog"] svg line[stroke^="var"] {
+    stroke: #e2e8f0 !important;
+  }
+  body > [role="dialog"] svg text[fill^="var"] {
+    fill: #64748b !important;
+  }
+
+  /* ── Preserve all colored elements ─────────────────────────  */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ── Page break control ──────────────────────────────────── */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16px;
+  }
+
+  body > [role="dialog"] > div:first-child {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* ── Hide non-print elements ─────────────────────────────── */
+  .print\:hidden,
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* Remove overflow hidden that would clip printed content */
+  body > [role="dialog"] * {
+    overflow: visible !important;
+  }
+}
